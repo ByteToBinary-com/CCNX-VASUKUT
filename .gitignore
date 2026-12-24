@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+*.log
+
+*-preview.png
+scripts/local-validation-deps.mjs
+scripts/local-smoke.mjs
+Vasu-Kut-Carbon-Exchange.zip
