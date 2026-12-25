@@ -14,6 +14,8 @@ test("illustrative available tonnes are consistent and varied for all projects",
 test('display titles omit identifiable location suffixes but retain source names and company names',()=>{
   const find=id=>catalogue.find(p=>p.id===id);
   assert.equal(titleOf(find('1842')),'100 MW SOLAR PROJECT');
+  assert.equal(titleOf(find('4324')),'REFORESTATION AND PLANTATION');
+  assert.equal(find('4324').name,'ARJUNA PROJECT - REFORESTATION AND SILK TREE PLANTATION, INDIA');
   assert.equal(find('1842').name,'100 MW SOLAR PROJECT IN BHADLA IN RAJASTHAN.');
   assert.equal(titleOf(find('531')),'1 MW Jiwa Small Hydel Project');
   assert.equal(titleOf(find('566')),'10 MW Wind Power Project by Deepak Fertilizers and Petrochemicals Corporation Limited');

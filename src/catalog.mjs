@@ -71,7 +71,8 @@ function stripGeographicQualifier(name,p){
   };
   return strip(strip(base)+attribution).trim()||name;
 }
-export const titleOf = p => p.name?.trim()?stripGeographicQualifier(p.name.trim(),p):`Project ${p.id}`;
+const titleOverrides={'4324':'REFORESTATION AND PLANTATION'};
+export const titleOf = p => titleOverrides[p.id]||(p.name?.trim()?stripGeographicQualifier(p.name.trim(),p):`Project ${p.id}`);
 
 // Demo-only INR price: stable pseudo-random integer for each registry project.
 export function illustrativePrice(id){let hash=2166136261;for(const ch of `vasu-kut-price:${id}`){hash^=ch.charCodeAt(0);hash=Math.imul(hash,16777619)}return 10000+((hash>>>0)%5001);}
